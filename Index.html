@@ -1,1 +1,219 @@
-index.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>उधार बही</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--saffron:#FF6B00;--saffron-light:#FFF3E8;--green:#1B7F4E;--green-light:#E8F7F0;--red:#C0392B;--red-light:#FDEDEC;--bg:#FAFAF8;--card:#FFFFFF;--border:#E8E4DC;--text:#1A1A1A;--muted:#888}
+body{background:var(--bg);min-height:100vh;font-family:'Noto Sans Devanagari',sans-serif;padding-bottom:40px}
+.header{background:var(--saffron);padding:16px;color:white;text-align:center}
+.header h1{font-size:22px;font-weight:600}
+.header p{font-size:12px;opacity:.85;margin-top:3px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;margin:14px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
+.sum-box{text-align:center;padding:8px}
+.sum-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.sum-val{font-size:22px;font-weight:600}
+.sum-val.red{color:var(--red)}
+.sum-val.orange{color:var(--saffron)}
+.section{padding:0 14px;margin-bottom:10px}
+.section-title{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.add-form{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:14px;margin-bottom:10px}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:'Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--text);outline:none}
+.inp:focus{border-color:var(--saffron)}
+.btn{width:100%;padding:11px;border:none;border-radius:8px;font-size:14px;font-weight:600;font-family:'Noto Sans Devanagari',sans-serif;cursor:pointer}
+.btn-add{background:var(--saffron);color:white}
+.btn-backup{background:var(--green);color:white;margin-top:8px}
+.grahak-card{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:12px 14px;margin-bottom:8px}
+.grahak-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.grahak-name{font-size:15px;font-weight:600;color:var(--text)}
+.grahak-bal{font-size:15px;font-weight:600}
+.grahak-bal.due{color:var(--red)}
+.grahak-bal.clear{color:var(--green)}
+.grahak-phone{font-size:12px;color:var(--muted);margin-bottom:8px}
+.txn-list{border-top:1px solid var(--border);padding-top:8px;display:none}
+.txn-list.open{display:block}
+.txn-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0ede6;font-size:12px}
+.txn-row:last-child{border-bottom:none}
+.txn-date{color:var(--muted);flex:1}
+.txn-note{color:var(--text);flex:1;text-align:center}
+.txn-amt{font-weight:600}
+.txn-amt.udh{color:var(--red)}
+.txn-amt.pay{color:var(--green)}
+.card-actions{display:flex;gap:6px;margin-top:8px}
+.btn-sm{flex:1;padding:7px;border:none;border-radius:7px;font-size:12px;font-weight:600;font-family:'Noto Sans Devanagari',sans-serif;cursor:pointer}
+.btn-udh{background:var(--red-light);color:var(--red)}
+.btn-pay{background:var(--green-light);color:var(--green)}
+.btn-toggle{background:var(--saffron-light);color:var(--saffron)}
+.btn-del{background:#f5f5f5;color:#999}
+.modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:10;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:14px;padding:20px;width:88%;max-width:340px}
+.modal h3{font-size:16px;font-weight:600;margin-bottom:14px;color:var(--text)}
+.modal .inp{margin-bottom:10px}
+.modal-btns{display:flex;gap:8px;margin-top:4px}
+.btn-cancel{flex:1;padding:10px;background:var(--border);color:var(--text);border:none;border-radius:8px;font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;cursor:pointer}
+.btn-confirm{flex:1;padding:10px;border:none;border-radius:8px;font-family:'Noto Sans Devanagari',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:white}
+.btn-confirm.udh{background:var(--red)}
+.btn-confirm.pay{background:var(--green)}
+.empty{text-align:center;padding:30px 0;color:var(--muted);font-size:14px;line-height:2}
+.backup-section{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:14px;margin-bottom:10px}
+.backup-info{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.install-tip{background:var(--saffron-light);border-radius:10px;padding:12px 14px;margin:14px;font-size:12px;color:var(--saffron);line-height:1.7;border:1px solid #FFD4A8}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📒 उधार बही</h1>
+  <p>आपकी दुकान का हिसाब</p>
+</div>
+<div class="install-tip">
+  💡 इस app को phone में save करें —
+  Browser menu → "Add to Home Screen" दबाएं
+</div>
+<div class="summary">
+  <div class="sum-box">
+    <div class="sum-label">कुल उधार बाकी</div>
+    <div class="sum-val red" id="totalDue">₹0</div>
+  </div>
+  <div class="sum-box">
+    <div class="sum-label">कुल ग्राहक</div>
+    <div class="sum-val orange" id="totalCount">0</div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">नया ग्राहक जोड़ें</div>
+  <div class="add-form">
+    <div class="input-row">
+      <input class="inp" id="newName" placeholder="ग्राहक का नाम"/>
+      <input class="inp" id="newPhone" placeholder="मोबाइल नंबर" type="tel"/>
+    </div>
+    <button class="btn btn-add" onclick="addGrahak()">+ ग्राहक जोड़ें</button>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">💾 Data Backup</div>
+  <div class="backup-section">
+    <div class="backup-info">हर हफ्ते backup लें — data कभी नहीं जाएगा</div>
+    <button class="btn btn-backup" onclick="downloadBackup()">⬇ Backup Download करें</button>
+    <button class="btn btn-add" style="margin-top:8px;background:#f0f0f0;color:#333" onclick="document.getElementById('restoreFile').click()">⬆ Backup Restore करें</button>
+    <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackup(event)"/>
+  </div>
+</div>
+<div class="section">
+  <div class="section-title">ग्राहक सूची</div>
+  <div id="grahakList"><div class="empty">अभी कोई ग्राहक नहीं है<br>ऊपर से नाम जोड़ें</div></div>
+</div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">उधार दें</h3>
+    <input class="inp" id="modalAmt" placeholder="राशि ₹" type="number"/>
+    <input class="inp" id="modalNote" placeholder="नोट — जैसे: चावल, दाल"/>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">रद्द करें</button>
+      <button class="btn-confirm udh" id="modalConfirm" onclick="confirmTxn()">जोड़ें</button>
+    </div>
+  </div>
+</div>
+<script>
+let data=JSON.parse(localStorage.getItem('udhaarData')||'[]');
+let modalMode=null,modalGid=null;
+function save(){localStorage.setItem('udhaarData',JSON.stringify(data));}
+function fmt(n){return '₹'+Math.abs(n).toLocaleString('en-IN');}
+function today(){const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();}
+function addGrahak(){
+  const name=document.getElementById('newName').value.trim();
+  const phone=document.getElementById('newPhone').value.trim();
+  if(!name){alert('ग्राहक का नाम लिखें');return;}
+  if(data.find(g=>g.name===name)){alert('यह नाम पहले से है');return;}
+  data.push({id:Date.now(),name,phone,txns:[]});
+  save();
+  document.getElementById('newName').value='';
+  document.getElementById('newPhone').value='';
+  render();
+}
+function getBalance(g){return g.txns.reduce((s,t)=>s+(t.type==='udh'?t.amt:-t.amt),0);}
+function openModal(gid,mode){
+  modalMode=mode;modalGid=gid;
+  const g=data.find(x=>x.id===gid);
+  document.getElementById('modalTitle').textContent=mode==='udh'?g.name+' को उधार दें':g.name+' से पैसे लें';
+  document.getElementById('modalConfirm').className='btn-confirm '+mode;
+  document.getElementById('modalConfirm').textContent=mode==='udh'?'उधार जोड़ें':'जमा करें';
+  document.getElementById('modalAmt').value='';
+  document.getElementById('modalNote').value='';
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');}
+function confirmTxn(){
+  const amt=parseFloat(document.getElementById('modalAmt').value);
+  const note=document.getElementById('modalNote').value.trim();
+  if(!amt||amt<=0){alert('राशि लिखें');return;}
+  const g=data.find(x=>x.id===modalGid);
+  if(!g)return;
+  g.txns.push({type:modalMode,amt,note,date:today()});
+  save();closeModal();render();
+}
+function toggleTxns(gid){document.getElementById('txns_'+gid).classList.toggle('open');}
+function deleteGrahak(gid){
+  const g=data.find(x=>x.id===gid);
+  const bal=getBalance(g);
+  const msg=bal>0?g.name+' का '+fmt(bal)+' उधार बाकी है। फिर भी हटाएं?':g.name+' को हटाएं?';
+  if(confirm(msg)){data=data.filter(x=>x.id!==gid);save();render();}
+}
+function downloadBackup(){
+  if(data.length===0){alert('कोई data नहीं है');return;}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='udhaar_backup_'+today().replace(/\//g,'-')+'.json';
+  a.click();URL.revokeObjectURL(url);
+}
+function restoreBackup(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const restored=JSON.parse(e.target.result);
+      if(!Array.isArray(restored))throw new Error();
+      if(confirm('Backup restore होगा। पुराना data हट जाएगा। Continue?')){
+        data=restored;save();render();alert('✅ Backup restore हो गया!');
+      }
+    }catch{alert('❌ गलत file है');}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+function render(){
+  const totalDue=data.reduce((s,g)=>s+Math.max(0,getBalance(g)),0);
+  document.getElementById('totalDue').textContent=fmt(totalDue);
+  document.getElementById('totalCount').textContent=data.length;
+  const list=document.getElementById('grahakList');
+  if(data.length===0){list.innerHTML='<div class="empty">अभी कोई ग्राहक नहीं है<br>ऊपर से नाम जोड़ें</div>';return;}
+  const sorted=[...data].sort((a,b)=>getBalance(b)-getBalance(a));
+  list.innerHTML=sorted.map(g=>{
+    const bal=getBalance(g);
+    const balClass=bal>0?'due':'clear';
+    const balText=bal>0?fmt(bal)+' बाकी':'✅ साफ';
+    const txnRows=g.txns.slice().reverse().map(t=>
+      `<div class="txn-row"><span class="txn-date">${t.date}</span><span class="txn-note">${t.note||'—'}</span><span class="txn-amt ${t.type}">${t.type==='udh'?'+':'-'}${fmt(t.amt)}</span></div>`
+    ).join('');
+    return `<div class="grahak-card">
+      <div class="grahak-top"><div class="grahak-name">${g.name}</div><div class="grahak-bal ${balClass}">${balText}</div></div>
+      ${g.phone?`<div class="grahak-phone">📞 ${g.phone}</div>`:''}
+      <div class="card-actions">
+        <button class="btn-sm btn-udh" onclick="openModal(${g.id},'udh')">उधार दें</button>
+        <button class="btn-sm btn-pay" onclick="openModal(${g.id},'pay')">पैसे लें</button>
+        <button class="btn-sm btn-toggle" onclick="toggleTxns(${g.id})">हिसाब</button>
+        <button class="btn-sm btn-del" onclick="deleteGrahak(${g.id})">हटाएं</button>
+      </div>
+      <div class="txn-list" id="txns_${g.id}">${txnRows||'<div style="padding:8px 0;font-size:12px;color:var(--muted)">कोई लेनदेन नहीं</div>'}</div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)closeModal();});
+render();
+</script>
+</body>
+</html>
